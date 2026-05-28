@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parque Industrial SF × Xperts Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:        #1a3a6b;
+  --azul-medio:  #1e4d8c;
+  --celeste:     #00b4c8;
+  --celeste-suave: #e0f7fa;
+  --celeste-medio: #00d4eb;
+  --gris-claro:  #f2f6fb;
+  --gris:        #8fa3bc;
+  --blanco:      #ffffff;
+  --texto:       #0d1f3c;
+  --texto-suave: #4a6080;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--blanco);
+  color: var(--texto);
+  overflow-x: hidden;
+}
+
+/* ─── FONDO GEOMÉTRICO INDUSTRIAL ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,180,200,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,180,200,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+  background: rgba(26,58,107,.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 2px solid rgba(0,180,200,.3);
+}
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.nav-badge {
+  background: var(--celeste); color: var(--azul);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800; font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 4px;
+}
+.nav-sep { color: rgba(255,255,255,.3); font-size: 18px; }
+.nav-brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; color: rgba(255,255,255,.9); letter-spacing: .04em; }
+nav ul { list-style: none; display: flex; gap: 28px; }
+nav ul a { text-decoration: none; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.65); transition: color .2s; letter-spacing: .03em; }
+nav ul a:hover { color: var(--celeste); }
+.nav-cta {
+  background: var(--celeste); color: var(--azul);
+  border: none; border-radius: 6px; padding: 9px 20px;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 12px;
+  letter-spacing: .04em; cursor: pointer; transition: all .2s;
+}
+.nav-cta:hover { background: var(--celeste-medio); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0d1f3c 0%, #1a3a6b 50%, #0f3050 100%);
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; padding: 120px 64px 80px;
+  position: relative; overflow: hidden;
+}
+/* Decoraciones industriales */
+.hero::before {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 520px; height: 520px;
+  border: 2px solid rgba(0,180,200,.12);
+  border-radius: 50%; pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; right: 40px; top: 40px;
+  width: 380px; height: 380px;
+  border: 1px solid rgba(0,180,200,.08);
+  border-radius: 50%; pointer-events: none;
+}
+.hero-deco {
+  position: absolute; left: 0; bottom: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--celeste), transparent);
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 28px;
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--celeste);
+}
+.hero-eyebrow .dot { width: 6px; height: 6px; background: var(--celeste); border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800; font-size: clamp(36px, 4.5vw, 60px);
+  line-height: 1.06; color: var(--blanco); margin-bottom: 24px;
+}
+.hero h1 span { color: var(--celeste); }
+.hero p {
+  font-size: 16px; line-height: 1.75; color: rgba(255,255,255,.7);
+  max-width: 460px; margin-bottom: 44px;
+}
+.hero-btns { display: flex; gap: 16px; }
+.btn-cel {
+  background: var(--celeste); color: var(--azul);
+  border: none; border-radius: 8px; padding: 14px 28px;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 13px;
+  cursor: pointer; transition: all .25s; text-decoration: none; display: inline-block;
+}
+.btn-cel:hover { background: var(--celeste-medio); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,180,200,.4); }
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,.85);
+  border: 2px solid rgba(255,255,255,.25); border-radius: 8px; padding: 12px 28px;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px;
+  cursor: pointer; transition: all .25s; text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--celeste); color: var(--celeste); }
+
+/* Hero right — stats stack */
+.hero-right { display: flex; flex-direction: column; gap: 16px; align-items: flex-end; position: relative; z-index: 1; }
+.hstat {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(0,180,200,.2);
+  border-radius: 14px; padding: 22px 28px; width: 250px;
+  backdrop-filter: blur(8px);
+  transition: background .25s, border-color .25s;
+}
+.hstat:hover { background: rgba(0,180,200,.1); border-color: rgba(0,180,200,.5); }
+.hstat .n {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800; font-size: 42px; color: var(--celeste); line-height: 1;
+}
+.hstat .l { font-size: 12.5px; color: rgba(255,255,255,.6); margin-top: 4px; line-height: 1.4; }
+.hstat.featured { background: var(--celeste); border-color: var(--celeste); margin-right: 32px; }
+.hstat.featured .n { color: var(--azul); }
+.hstat.featured .l { color: rgba(26,58,107,.8); }
+
+/* ─── SECCIÓN BASE ─── */
+section { padding: 96px 64px; }
+.s-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--celeste); margin-bottom: 14px;
+}
+.s-tag::before { content: ''; width: 28px; height: 2px; background: var(--celeste); flex-shrink: 0; }
+h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800; font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.1; margin-bottom: 14px;
+}
+h2 span { color: var(--celeste); }
+.sub { font-size: 15.5px; line-height: 1.75; color: var(--texto-suave); max-width: 560px; margin-bottom: 52px; }
+
+/* ─── DIAGNÓSTICO ─── */
+.diag { background: var(--gris-claro); }
+.diag-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.dc {
+  background: var(--blanco); border-radius: 14px; padding: 28px;
+  border-top: 3px solid var(--celeste);
+  box-shadow: 0 2px 16px rgba(26,58,107,.06);
+  transition: transform .25s, box-shadow .25s;
+}
+.dc:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,180,200,.12); }
+.dc-ico { font-size: 28px; margin-bottom: 14px; }
+.dc h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.dc p { font-size: 13.5px; line-height: 1.65; color: var(--texto-suave); }
+
+/* ─── SOLUCIONES ─── */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 44px; }
+.tb {
+  padding: 9px 20px; border-radius: 6px;
+  border: 2px solid transparent;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 12.5px;
+  letter-spacing: .03em; cursor: pointer; transition: all .2s;
+  background: var(--gris-claro); color: var(--texto-suave);
+}
+.tb.on { background: var(--azul); color: var(--blanco); border-color: var(--azul); }
+.tb:hover:not(.on) { border-color: var(--celeste); color: var(--azul); }
+
+.sc { display: none; }
+.sc.on { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+.sc-left h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; margin-bottom: 10px; }
+.sc-left .desc { font-size: 14.5px; line-height: 1.75; color: var(--texto-suave); margin-bottom: 28px; }
+.fl { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.fl li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.55; }
+.fl li::before {
+  content: '✓'; flex-shrink: 0; width: 18px; height: 18px; border-radius: 4px;
+  background: var(--celeste); color: var(--azul);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; margin-top: 1px;
+}
+.sc-right { display: flex; flex-direction: column; gap: 14px; }
+.mc {
+  background: var(--gris-claro); border-radius: 10px; padding: 18px 22px;
+  border-left: 3px solid var(--celeste);
+  transition: background .2s, transform .2s;
+}
+.mc:hover { background: var(--celeste-suave); transform: translateX(4px); }
+.mc h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13.5px; margin-bottom: 3px; color: var(--azul); }
+.mc p { font-size: 12.5px; color: var(--texto-suave); line-height: 1.5; }
+
+/* ─── POR QUÉ ─── */
+.pq { background: var(--azul); color: var(--blanco); }
+.pq .s-tag { color: var(--celeste); }
+.pq .s-tag::before { background: var(--celeste); }
+.pq h2 { color: var(--blanco); }
+.pq .sub { color: rgba(255,255,255,.7); }
+.pq-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.pqc {
+  background: rgba(255,255,255,.06); border-radius: 14px; padding: 28px;
+  border: 1px solid rgba(0,180,200,.18);
+  transition: background .25s, border-color .25s;
+}
+.pqc:hover { background: rgba(0,180,200,.12); border-color: rgba(0,180,200,.45); }
+.pqc .pn {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800; font-size: 44px; color: var(--celeste); line-height: 1; margin-bottom: 10px;
+}
+.pqc h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 7px; color: var(--blanco); }
+.pqc p { font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,.6); }
+
+/* ─── ROADMAP ─── */
+.road { background: var(--gris-claro); }
+.rm-wrap { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; position: relative; }
+.rm-wrap::before {
+  content: ''; position: absolute; top: 52px; left: 16.67%; right: 16.67%; height: 2px;
+  background: linear-gradient(90deg, var(--celeste), var(--azul-medio));
+}
+.rph { padding: 0 24px; text-align: center; }
+.rph-circ {
+  width: 104px; height: 104px; border-radius: 50%;
+  background: var(--azul); color: var(--blanco);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin: 0 auto 20px; position: relative; z-index: 1;
+  box-shadow: 0 0 0 8px rgba(0,180,200,.12), 0 0 0 16px rgba(0,180,200,.05);
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+.rph-circ .fl-lbl { font-size: 9px; font-weight: 700; letter-spacing: .12em; opacity: .65; }
+.rph-circ .fl-n { font-size: 30px; font-weight: 800; color: var(--celeste); line-height: 1.1; }
+.rph-badge {
+  display: inline-block; background: var(--celeste-suave); color: var(--azul-medio);
+  border-radius: 20px; padding: 3px 12px; font-size: 11px; font-weight: 600;
+  margin-bottom: 10px;
+}
+.rph h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 7px; }
+.rph p { font-size: 13px; color: var(--texto-suave); line-height: 1.6; }
+
+/* ─── CONTACTO ─── */
+.cont-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.cont-left h2 { margin-bottom: 14px; }
+.cont-left p { font-size: 14.5px; line-height: 1.75; color: var(--texto-suave); margin-bottom: 32px; }
+.cp-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.cpi { display: flex; align-items: center; gap: 14px; }
+.cpi-av {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--azul); color: var(--celeste);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px;
+  flex-shrink: 0; border: 2px solid rgba(0,180,200,.3);
+}
+.cpi-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 14.5px; }
+.cpi-role { font-size: 11.5px; color: var(--texto-suave); }
+.cpi-val { font-size: 12.5px; color: var(--celeste); font-weight: 500; margin-top: 1px; }
+
+.cf { background: var(--azul); border-radius: 18px; padding: 40px; }
+.cf h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; color: var(--blanco); margin-bottom: 24px; }
+.fg { margin-bottom: 18px; }
+.fg label { display: block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); margin-bottom: 6px; letter-spacing: .06em; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; padding: 11px 15px;
+  border-radius: 8px; border: 1.5px solid rgba(255,255,255,.12);
+  font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+  color: var(--blanco); background: rgba(255,255,255,.08);
+  transition: border-color .2s, background .2s; outline: none; appearance: none;
+}
+.fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,.3); }
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: var(--celeste); background: rgba(0,180,200,.08);
+}
+.fg select { color: rgba(255,255,255,.8); }
+.fg select option { background: var(--azul); color: var(--blanco); }
+.fg textarea { resize: vertical; min-height: 90px; }
+.btn-send {
+  width: 100%; background: var(--celeste); color: var(--azul);
+  border: none; border-radius: 8px; padding: 14px;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14px;
+  cursor: pointer; transition: all .25s; letter-spacing: .02em;
+}
+.btn-send:hover { background: var(--celeste-medio); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,180,200,.35); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #080f1e; color: rgba(255,255,255,.5);
+  padding: 40px 64px; text-align: center;
+}
+.ft-logos { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; }
+.ft-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 15px; color: var(--blanco); }
+.ft-sep { color: var(--celeste); font-size: 20px; }
+footer p { font-size: 11.5px; line-height: 1.8; }
+
+/* ─── REVEAL ─── */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+.rv.in { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  nav ul { display: none; }
+  section { padding: 60px 24px; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+  .hero-right { display: none; }
+  .diag-grid, .pq-grid { grid-template-columns: 1fr 1fr; }
+  .sc.on { grid-template-columns: 1fr; }
+  .cont-inner { grid-template-columns: 1fr; }
+  .rm-wrap { grid-template-columns: 1fr; }
+  .rm-wrap::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <span class="nav-badge">PISF</span>
+    <span class="nav-sep">×</span>
+    <span class="nav-brand">XPERTS CONSULTING</span>
+  </div>
+  <ul>
+    <li><a href="#diagnostico">Diagnóstico</a></li>
+    <li><a href="#soluciones">Soluciones</a></li>
+    <li><a href="#porque">Por qué Xperts</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Agendar reunión →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow"><span class="dot"></span> Propuesta Comercial · Mayo 2026</div>
+    <h1>Tecnología que <span>escala</span> junto al Parque Industrial</h1>
+    <p>Xperts Consulting trae el ecosistema tecnológico que el Parque Industrial Tecnológico y Logístico de San Francisco necesita para digitalizar su operación, conectar a sus empresas y potenciar su crecimiento.</p>
+    <div class="hero-btns">
+      <a href="#soluciones" class="btn-cel">Ver soluciones →</a>
+      <a href="#contacto" class="btn-ghost">Agendar reunión</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hstat">
+      <div class="n">+80</div>
+      <div class="l">empresas radicadas con potencial de digitalización</div>
+    </div>
+    <div class="hstat featured">
+      <div class="n">4</div>
+      <div class="l">soluciones complementarias listas para implementar</div>
+    </div>
+    <div class="hstat">
+      <div class="n">+25</div>
+      <div class="l">años de experiencia en tecnología para industria</div>
+    </div>
+  </div>
+  <div class="hero-deco"></div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="diag" id="diagnostico">
+  <div class="s-tag">Diagnóstico</div>
+  <h2>Los desafíos que enfrenta <span>hoy el Parque</span></h2>
+  <p class="sub">Entendemos el mundo industrial. Antes de proponer, escuchamos. Estos son los puntos críticos que identificamos en parques industriales y sus empresas radicadas:</p>
+  <div class="diag-grid rv">
+    <div class="dc"><div class="dc-ico">🏭</div><h3>Gestión del parque sin sistema centralizado</h3><p>La administración de lotes, servicios comunes, facturación a radicadas y comunicaciones se maneja de forma manual o con herramientas dispersas.</p></div>
+    <div class="dc"><div class="dc-ico">🔗</div><h3>Empresas radicadas sin conectividad digital</h3><p>Cada empresa del parque tiene sus propios procesos y sistemas. No hay integración ni plataforma común que potencie la comunidad industrial.</p></div>
+    <div class="dc"><div class="dc-ico">📋</div><h3>Proveedores y servicios sin trazabilidad</h3><p>Mantenimiento, seguridad, logística interna y proveedores del parque gestionados por mail o teléfono, sin SLA ni seguimiento digital.</p></div>
+    <div class="dc"><div class="dc-ico">👥</div><h3>RRHH sin digitalización en las empresas</h3><p>Las empresas radicadas liquidan sueldos, gestionan legajos y manejan ausentismo con procesos manuales que generan riesgos de compliance.</p></div>
+    <div class="dc"><div class="dc-ico">📊</div><h3>Sin datos consolidados para tomar decisiones</h3><p>Información de ocupación, empleo, producción y actividad del parque dispersa. Imposible generar reportes ejecutivos o indicadores de gestión.</p></div>
+    <div class="dc"><div class="dc-ico">🔍</div><h3>Dificultad para atraer y retener talento industrial</h3><p>Perfiles técnicos, operativos y de logística con alta rotación. Las empresas del parque compiten por talento sin herramientas de reclutamiento profesional.</p></div>
+  </div>
+</section>
+
+<!-- SOLUCIONES -->
+<section id="soluciones">
+  <div class="s-tag">Soluciones</div>
+  <h2>El ecosistema tecnológico <span>completo</span></h2>
+  <p class="sub">Xperts Consulting ofrece cuatro pilares que se complementan y escalan con el Parque Industrial San Francisco y sus empresas radicadas.</p>
+
+  <div class="tabs">
+    <button class="tb on" onclick="showTab('erp',this)">01 · ERP TOTVS</button>
+    <button class="tb" onclick="showTab('portal',this)">02 · Portal de Proveedores</button>
+    <button class="tb" onclick="showTab('rrhh',this)">03 · RRHH & Nómina</button>
+    <button class="tb" onclick="showTab('recluta',this)">04 · Reclutamiento</button>
+  </div>
+
+  <!-- ERP -->
+  <div class="sc on rv" id="tab-erp">
+    <div class="sc-left">
+      <h3>ERP TOTVS Protheus</h3>
+      <p class="desc">El ERP líder de Latinoamérica, ideal para la administración del parque y para las empresas radicadas. Integra finanzas, compras, stock, producción y logística en una sola plataforma.</p>
+      <ul class="fl">
+        <li>Administración del parque: facturación de servicios, mantenimiento y expensas comunes</li>
+        <li>Control de lotes, infraestructura y activos del parque en tiempo real</li>
+        <li>ERP para empresas radicadas: compras, ventas, stock y producción integrados</li>
+        <li>Facturación electrónica integrada con AFIP para todas las empresas</li>
+        <li>Cuentas a cobrar/pagar, flujo de caja y tesorería centralizada</li>
+        <li>BI Analytics: dashboards ejecutivos con indicadores del parque y de cada empresa</li>
+        <li>Módulo de logística, distribución y gestión de despachos internos</li>
+      </ul>
+    </div>
+    <div class="sc-right">
+      <div class="mc"><h4>🏗️ Administración del Parque</h4><p>Gestión de expensas, servicios comunes, ocupación y activos del parque industrial.</p></div>
+      <div class="mc"><h4>📦 Stock & Inventario</h4><p>Control de materiales, insumos y activos por empresa y por área del parque.</p></div>
+      <div class="mc"><h4>💰 Finanzas & Tesorería</h4><p>Flujo de caja, cuentas corrientes y conciliación bancaria automatizada.</p></div>
+      <div class="mc"><h4>🚛 Logística & Despachos</h4><p>Gestión de movimientos internos, entradas y salidas de mercadería.</p></div>
+      <div class="mc"><h4>📊 BI & Analytics</h4><p>KPIs del parque: empleo generado, ocupación, producción y actividad económica.</p></div>
+    </div>
+  </div>
+
+  <!-- PORTAL -->
+  <div class="sc" id="tab-portal">
+    <div class="sc-left">
+      <h3>Portal de Proveedores — Nos Conecta</h3>
+      <p class="desc">Una plataforma digital para que el Parque Industrial gestione toda la relación con sus proveedores de infraestructura, mantenimiento y servicios de forma transparente, trazable y eficiente.</p>
+      <ul class="fl">
+        <li>Onboarding digital de proveedores con validación documental automática</li>
+        <li>Cotizaciones, órdenes de compra y confirmaciones en línea</li>
+        <li>Seguimiento de trabajos de mantenimiento con alertas en tiempo real</li>
+        <li>Gestión de facturas y pagos con trazabilidad completa</li>
+        <li>Panel de SLAs y performance de cada proveedor del parque</li>
+        <li>Comunicación centralizada: sin mails perdidos ni llamadas sin registro</li>
+        <li>Módulo de reclamos y resolución de incidencias documentada</li>
+      </ul>
+    </div>
+    <div class="sc-right">
+      <div class="mc"><h4>🤝 Onboarding Digital</h4><p>Alta de proveedores con validación de CUIT, AFIP, seguros y documentación legal.</p></div>
+      <div class="mc"><h4>📄 Órdenes de Compra</h4><p>Flujo de aprobación configurable. Sin papel, sin mails, con trazabilidad completa.</p></div>
+      <div class="mc"><h4>⚙️ Mantenimiento & Servicios</h4><p>Órdenes de trabajo, seguimiento de tareas y cierre de servicios documentado.</p></div>
+      <div class="mc"><h4>⏱ SLA & Performance</h4><p>Ranking de proveedores por cumplimiento, costo y calidad de servicio.</p></div>
+      <div class="mc"><h4>💳 Facturas & Pagos</h4><p>Validación automática de facturas vs. OC. Programación de pagos integrada al ERP.</p></div>
+    </div>
+  </div>
+
+  <!-- RRHH -->
+  <div class="sc" id="tab-rrhh">
+    <div class="sc-left">
+      <h3>VISMA Way — Gestión de Personas & Nómina</h3>
+      <p class="desc">La solución de RRHH más completa para el parque y sus empresas radicadas. Digitaliza legajos, automatiza la liquidación de sueldos y simplifica la gestión del personal industrial.</p>
+      <ul class="fl">
+        <li>Legajos digitales para empleados del parque y de las empresas radicadas</li>
+        <li>Liquidación de sueldos automatizada con actualización de CCT metalúrgico, alimenticio y logístico</li>
+        <li>Control de asistencias, turnos y horas extra integrado</li>
+        <li>Gestión de vacaciones, licencias y ausencias con flujo de aprobación digital</li>
+        <li>Firma digital de documentos laborales y recibos de sueldo</li>
+        <li>Comunicaciones internas y novedades al personal del parque</li>
+        <li>Reportes de nómina para contaduría, AFIP y auditoría</li>
+      </ul>
+    </div>
+    <div class="sc-right">
+      <div class="mc"><h4>👤 Módulo People</h4><p>Legajos, comunicaciones y licencias digitales. USD 1 por empleado / mes.</p></div>
+      <div class="mc"><h4>📁 Legajos Digitales</h4><p>Historial laboral completo, documentos digitalizados y acceso online. USD 0,40/emp/mes.</p></div>
+      <div class="mc"><h4>✍️ Firma Digital</h4><p>Recibos, contratos y documentos firmados digitalmente. USD 0,40/emp/mes.</p></div>
+      <div class="mc"><h4>⏰ VISMA Time</h4><p>Control de asistencia e ingresos para plantas industriales. USD 1,35/emp/mes.</p></div>
+      <div class="mc"><h4>📊 Reportes de Nómina</h4><p>Exportación para contaduría, AFIP y auditoría en un clic.</p></div>
+    </div>
+  </div>
+
+  <!-- RECLUTAMIENTO -->
+  <div class="sc" id="tab-recluta">
+    <div class="sc-left">
+      <h3>Servicios de Reclutamiento & Selección</h3>
+      <p class="desc">Xperts Consulting pone a disposición su equipo especializado en perfiles industriales para que el Parque y sus empresas radicadas incorporen el talento correcto, en tiempo y forma.</p>
+      <ul class="fl">
+        <li>Búsqueda de perfiles operativos: torneros, soldadores, operarios CNC, técnicos</li>
+        <li>Selección de perfiles de gestión: administración, compras, logística, RRHH</li>
+        <li>Headhunting de posiciones gerenciales para empresas radicadas</li>
+        <li>Evaluaciones psicolaborales y técnicas específicas por rubro industrial</li>
+        <li>Onboarding con seguimiento de los primeros 90 días</li>
+        <li>Bolsa de candidatos pre-evaluados para cubrir vacantes urgentes en 72hs</li>
+        <li>Benchmark salarial: datos reales por posición, rubro y zona Córdoba/Santa Fe</li>
+      </ul>
+    </div>
+    <div class="sc-right">
+      <div class="mc"><h4>🔍 Headhunting Industrial</h4><p>Búsqueda activa de perfiles técnicos y operativos del sector metal-mecánico, alimenticio y logístico.</p></div>
+      <div class="mc"><h4>🧠 Evaluaciones Técnicas</h4><p>Tests psicolaborales y técnicos alineados a los rubros del Parque Industrial.</p></div>
+      <div class="mc"><h4>⚡ Cobertura Express</h4><p>Candidatos pre-evaluados disponibles para cubrir vacantes urgentes en menos de 72hs.</p></div>
+      <div class="mc"><h4>📈 Benchmark Salarial</h4><p>Datos reales de mercado para posiciones industriales en la región centro del país.</p></div>
+      <div class="mc"><h4>🤝 Post-incorporación</h4><p>Seguimiento de los primeros 90 días para asegurar la integración y reducir rotación.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="pq" id="porque">
+  <div class="s-tag">Por qué Xperts</div>
+  <h2>El partner tecnológico <span>ideal para el Parque</span></h2>
+  <p class="sub">Más de 25 años acompañando empresas industriales, logísticas y de distribución en su transformación digital. No somos un proveedor, somos un equipo que se mete adentro del negocio.</p>
+  <div class="pq-grid rv">
+    <div class="pqc"><div class="pn">+25</div><h3>Años de experiencia</h3><p>En implementación de ERP, portales y soluciones de RRHH para industrias, parques y distribuidoras.</p></div>
+    <div class="pqc"><div class="pn">+10</div><h3>Productos en portfolio</h3><p>ERP, portales, RRHH, nómina y reclutamiento. Un solo interlocutor para todo el ecosistema tecnológico.</p></div>
+    <div class="pqc"><div class="pn">100%</div><h3>Foco en resultados</h3><p>No implementamos tecnología por implementar. Cada decisión está orientada a resultados medibles para el Parque.</p></div>
+    <div class="pqc"><div class="pn">∞</div><h3>Soporte continuo</h3><p>Acompañamiento post-implementación y equipo disponible para crecer junto al parque y sus radicadas.</p></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="road" id="roadmap">
+  <div class="s-tag">Plan de Trabajo</div>
+  <h2>De la propuesta al <span>resultado</span> en 3 fases</h2>
+  <p class="sub">Un camino claro, ordenado y con entregables concretos en cada etapa, adaptado al ritmo del Parque Industrial.</p>
+  <div class="rm-wrap rv">
+    <div class="rph">
+      <div class="rph-circ"><span class="fl-lbl">FASE</span><span class="fl-n">01</span></div>
+      <h3>Diagnóstico & Diseño</h3>
+      <p>Relevamiento de procesos, mapeo de necesidades del parque y sus empresas radicadas, y diseño de la solución a medida.</p>
+    </div>
+    <div class="rph">
+      <div class="rph-circ"><span class="fl-lbl">FASE</span><span class="fl-n">02</span></div>
+      <h3>Implementación</h3>
+      <p>Puesta en marcha del ERP, portal y módulos de RRHH. Migración de datos, parametrización e integraciones.</p>
+    </div>
+    <div class="rph">
+      <div class="rph-circ"><span class="fl-lbl">FASE</span><span class="fl-n">03</span></div>
+      <h3>Go-Live & Acompañamiento</h3>
+      <p>Capacitación de usuarios, salida productiva en vivo y soporte intensivo para asegurar la adopción en el parque.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="cont-inner">
+    <div class="cont-left rv">
+      <div class="s-tag">Contacto</div>
+      <h2>¿Arrancamos a <span>trabajar juntos</span>?</h2>
+      <p>El primer paso es una reunión sin compromiso donde escuchamos, analizamos y proponemos. Con foco en el negocio del Parque Industrial San Francisco y sus empresas.</p>
+      <ul class="cp-list">
+        <li class="cpi">
+          <div class="cpi-av">AG</div>
+          <div>
+            <div class="cpi-name">Ana Gaudé</div>
+            <div class="cpi-role">CEO · Xperts Consulting</div>
+            <div class="cpi-val">+54 11 3914-4968</div>
+          </div>
+        </li>
+        <li class="cpi">
+          <div class="cpi-av">RP</div>
+          <div>
+            <div class="cpi-name">Rocío Pardo</div>
+            <div class="cpi-role">COO · Xperts Consulting</div>
+            <div class="cpi-val">+54 11 3233-5747</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="cf rv">
+      <h3>Solicitá una reunión</h3>
+      <div class="fg"><label>NOMBRE Y APELLIDO</label><input type="text" placeholder="Tu nombre completo"></div>
+      <div class="fg"><label>EMAIL CORPORATIVO</label><input type="email" placeholder="tu@parqueindustrialsanfrancisco.com"></div>
+      <div class="fg"><label>TELÉFONO</label><input type="tel" placeholder="+54 3564 ..."></div>
+      <div class="fg">
+        <label>¿QUÉ SOLUCIÓN TE INTERESA?</label>
+        <select>
+          <option>ERP TOTVS Protheus</option>
+          <option>Portal de Proveedores — Nos Conecta</option>
+          <option>VISMA Way — RRHH & Nómina</option>
+          <option>Servicios de Reclutamiento</option>
+          <option>Todas las soluciones</option>
+        </select>
+      </div>
+      <div class="fg"><label>COMENTARIO (OPCIONAL)</label><textarea placeholder="Contanos el desafío más urgente que enfrenta el Parque Industrial hoy..."></textarea></div>
+      <button class="btn-send" id="bsend">Quiero agendar mi reunión →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logos">
+    <span class="ft-name">PARQUE INDUSTRIAL SF</span>
+    <span class="ft-sep">×</span>
+    <span class="ft-name">XPERTS CONSULTING</span>
+  </div>
+  <p>
+    <strong style="color:rgba(255,255,255,.8)">Propuesta comercial confidencial · Mayo 2026 · Buenos Aires, Argentina</strong><br>
+    Elaborada por Xperts Consulting para el Parque Industrial Tecnológico y Logístico San Francisco · Uso exclusivo interno.<br>
+    Las soluciones mencionadas corresponden al portfolio oficial de TOTVS, VISMA Way y Xperts Consulting 2026.
+  </p>
+</footer>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.sc').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(t => t.classList.remove('on'));
+  document.getElementById('tab-' + id).classList.add('on');
+  el.classList.add('on');
+}
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.07 });
+document.querySelectorAll('.rv').forEach(r => obs.observe(r));
+document.getElementById('bsend').addEventListener('click', function() {
+  this.textContent = '✓ ¡Solicitud enviada! Te contactamos pronto.';
+  this.style.background = 'var(--azul)';
+  this.style.color = 'var(--celeste)';
+});
+</script>
+</body>
+</html>
